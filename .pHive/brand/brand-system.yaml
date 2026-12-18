@@ -1,0 +1,111 @@
+# DT Forge Brand System
+# Derived non-interactively from README.md, app/public/index.html, site/index.html,
+# and .pHive/project-profile.yaml.
+#
+# Assumptions recorded:
+#   - Preserves DT Forge's existing warm drafting-parchment ground (#F6F0E4) and
+#     kiln-fired ember accent, deepened slightly from #C8531A to #A83E0E in light
+#     mode (and #FF9248 in dark mode) so every text/surface pair exceeds WCAG AA
+#     (>= 5.5:1) and APCA Lc targets in both themes.
+#   - Adds a cool steel-teal secondary accent (#235566 light / #73CBE3 dark)
+#     inspired by anodized extrusions and slicer path previews to separate
+#     informational/status UI from primary forge CTAs.
+#   - Product is an AI-assisted 3D-printing shop-floor toolset for a Bambu X1C:
+#     human-in-the-loop safety, clean local BYOK shell, licensing-safe manifest.
+
+name: "DT Forge"
+tagline: "AI-assisted 3D-printing shop floor for Bambu X1C makers"
+
+colors:
+  primary:
+    name: "Forge Ember"
+    hex: "#A83E0E"
+    rgb: "rgb(168, 62, 14)"
+    cmyk: "cmyk(0, 63, 92, 34)"
+    pms: "PMS 1675 C"
+    usage: "Primary actions, CTAs, active tabs, heated-nozzle highlights (dark mode: #FF9248)"
+  secondary:
+    name: "Extruder Slate"
+    hex: "#235566"
+    rgb: "rgb(35, 85, 102)"
+    cmyk: "cmyk(66, 17, 0, 60)"
+    pms: "PMS 7700 C"
+    usage: "Secondary accents, technical metadata, slicer/AMS indicators, links (dark mode: #73CBE3)"
+  neutral:
+    name: "Carbon Ink"
+    hex: "#1E1915"
+    rgb: "rgb(30, 25, 21)"
+    cmyk: "cmyk(0, 17, 30, 88)"
+    pms: "PMS Black 7 C"
+    usage: "Primary body and heading ink; soft ink #574B3E for captions/labels (dark mode: #F2EAE0 / #C2B6A6)"
+  surface:
+    name: "Drafting Parchment"
+    hex: "#F6F0E4"
+    rgb: "rgb(246, 240, 228)"
+    cmyk: "cmyk(0, 2, 7, 4)"
+    pms: "PMS 7527 C"
+    usage: "Primary page ground; elevated cards #FFFDF9, recessed panels #EAE0CE (dark mode: #141210 / #1E1A16 / #28221D)"
+  semantic:
+    success:
+      name: "Filament Green"
+      hex: "#1C6638"
+      dark_hex: "#6BD694"
+      usage: "Healthy lanes, verified status, printed/reconciled confirmation"
+    warning:
+      name: "Bed Amber"
+      hex: "#824D00"
+      dark_hex: "#F5BC52"
+      usage: "Unverified hardware notices, personal-license reminders, standby lanes"
+    danger:
+      name: "Thermal Red"
+      hex: "#A62019"
+      dark_hex: "#FF857D"
+      usage: "Unreachable printer errors, blocked actions, missing key alerts"
+    border:
+      name: "Brass Rule"
+      hex: "#C9B99B"
+      dark_hex: "#3D342A"
+      usage: "1px structural hairlines, card dividers, table rules"
+
+typography:
+  heading_font: "Space Grotesk"
+  body_font: "Inter"
+  mono_font: "JetBrains Mono"
+  scale: [12, 14, 16, 20, 24, 32, 44]
+  weights:
+    - weight: 400
+      name: "Regular"
+      usage: "Body copy, descriptions, table cells"
+    - weight: 500
+      name: "Medium"
+      usage: "Labels, navigation items, status badges"
+    - weight: 600
+      name: "SemiBold"
+      usage: "Card titles, section subheadings, interactive buttons"
+    - weight: 700
+      name: "Bold"
+      usage: "Page titles, hero headlines, key metrics"
+  usage_guidance: "Use Space Grotesk for headings and display figures, Inter for readable UI prose, and JetBrains Mono for CLI commands, Portunus key names, G-code filenames, layer counters, and YAML."
+
+spacing:
+  base: 4
+  scale: [4, 8, 12, 16, 24, 32, 48, 64]
+
+radius:
+  small: 4
+  medium: 8
+  large: 14
+  full: 9999
+
+personality:
+  statement: "A warm, disciplined shop-floor workbench where AI handles fetching and tracking while the maker keeps physical control of the printer."
+  tone: "Grounded, tactile, precise, honest about hardware boundaries, zero hype"
+  voice_principles:
+    - "Plain workshop language over AI buzzwords — say what a tool reads, writes, and refuses to do."
+    - "Human-in-the-loop safety is a feature, never hidden in fine print."
+    - "Every number, layer count, and status badge is legible at a glance from across the desk."
+
+concept_directions:
+  - "geometric brass extruder nozzle forming a faceted isometric prism and subtle spark, clean flat vector mark"
+  - "precision interlocking layer lines shaped into an anvil and cube monogram, warm forge ember and carbon charcoal"
+  - "minimalist architectural blueprint emblem combining a 3D print nozzle tip with an isometric build plate, bold silhouette"

@@ -3,84 +3,306 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>DT Forge</title>
-  <meta name="description" content="DT Forge — an AI-assisted toolset for capturing, modeling, and print-prepping on a Bambu X1C.">
-  <style>
-    :root {
-      --ground: #f3ead9;
-      --ink: #2a2118;
-      --ink-soft: #55493a;
-      --ember: #c8531a;
-      --rule: #cbb98f;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) {
-        --ground: #17140f;
-        --ink: #f0e6d3;
-        --ink-soft: #c4b8a2;
-        --ember: #ff8a3d;
-        --rule: #453b2b;
-      }
-    }
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      background: var(--ground);
-      color: var(--ink);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      display: flex;
-      min-height: 100vh;
-      align-items: center;
-      justify-content: center;
-      padding: 2rem;
-    }
-    main { max-width: 34rem; }
-    h1 {
-      font-size: clamp(2.2rem, 6vw, 3.2rem);
-      margin: 0 0 0.5rem;
-      letter-spacing: -0.01em;
-    }
-    .tag {
-      font-family: ui-monospace, "SF Mono", monospace;
-      font-size: 0.8rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--ember);
-      margin-bottom: 1rem;
-    }
-    p { color: var(--ink-soft); line-height: 1.6; }
-    .links {
-      margin-top: 2rem;
-      display: flex;
-      gap: 1.25rem;
-      border-top: 1px solid var(--rule);
-      padding-top: 1.25rem;
-    }
-    a {
-      color: var(--ink);
-      text-decoration: none;
-      font-size: 0.95rem;
-      border-bottom: 1px solid var(--ember);
-    }
-    a:hover { color: var(--ember); }
-  </style>
+  <title>DT Forge — AI-Assisted 3D-Printing Shop Floor</title>
+  <meta name="description" content="DT Forge is an AI-assisted 3D-printing shop-floor toolset for Bambu X1C makers: local BYOK shell, licensing-safe manifest reconciliation, read-only LAN printer link, and cited slicer knowledge base.">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/tokens.css">
+  <link rel="stylesheet" href="assets/site.css">
 </head>
 <body>
-  <main>
-    <div class="tag">Coming soon</div>
-    <h1>DT Forge</h1>
-    <p>
-      An AI-assisted toolset for the maker's shop floor: capture a part, rough
-      out a print-ready model, and keep a Bambu X1C running &mdash; with an agent
-      doing the fetching and a human doing the printing.
-    </p>
-    <p>
-      This page is a placeholder while the toolset itself gets built out.
-      Real content lands as the pieces do.
-    </p>
-    <div class="links">
-      <a href="https://github.com/mdostal/dt-forge">Source on GitHub</a>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <img src="assets/logo.svg" alt="" width="32" height="32">
+        <span>DT Forge</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="#preview">Preview</a>
+        <a href="#capabilities">Capabilities</a>
+        <a href="#architecture">How it works</a>
+        <a href="#quickstart">Quickstart</a>
+        <a href="https://github.com/mdostal/dt-forge" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </nav>
+      <button id="theme-toggle" class="theme-btn" type="button" aria-pressed="false">Dark mode</button>
     </div>
+  </header>
+
+  <main id="main">
+    <section id="top" class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Bambu X1C Shop Floor · Open Source (MIT)</div>
+          <h1>AI handles the tracking. You keep your hand on the printer.</h1>
+          <p class="hero-lead">
+            DT Forge is a local, zero-cloud 3D-printing toolset for Bambu X1C makers: a bring-your-own-key workbench, a licensing-safe model manifest, a read-only LAN printer adapter, and a cited slicer knowledge base.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#quickstart">Quickstart</a>
+            <a class="btn btn-secondary" href="https://github.com/mdostal/dt-forge" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
+          </div>
+        </div>
+        <aside class="hero-badge-card" aria-label="Toolset summary">
+          <div class="hero-mark-row">
+            <img src="assets/logo.svg" alt="DT Forge hexagonal nozzle and spark mark" width="64" height="64">
+            <div>
+              <strong style="font-family:var(--font-heading);font-size:1.2rem;display:block">DT Forge v0.5</strong>
+              <span style="font-size:var(--text-sm);color:var(--ink-soft)">Local-first · Zero external app deps</span>
+            </div>
+          </div>
+          <ul class="spec-list">
+            <li><span>Secrets &amp; Routing</span><strong>Portunus + Heimdall</strong></li>
+            <li><span>Printer Protocol</span><strong>X1C LAN MQTT :8883 / FTPS :990</strong></li>
+            <li><span>Safety Boundary</span><strong>Read-only + Stage File Only</strong></li>
+            <li><span>Automated Tests</span><strong>31 unit tests passing</strong></li>
+          </ul>
+        </aside>
+      </div>
+    </section>
+
+    <section id="preview" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Interactive Preview</div>
+          <h2>Inspect the local workbench before you clone</h2>
+          <p class="section-lead">All views below run on fictional workshop data — no live hardware or personal vault is ever touched.</p>
+        </div>
+        <div class="preview-shell">
+          <div class="preview-bar">
+            <div class="tab-list" role="tablist" aria-label="Workbench screens">
+              <button type="button" class="tab-btn" role="tab" data-preview-tab="printer" aria-selected="true">Bambu X1C &amp; AMS</button>
+              <button type="button" class="tab-btn" role="tab" data-preview-tab="manifest" aria-selected="false">Manifest &amp; Reconcile</button>
+              <button type="button" class="tab-btn" role="tab" data-preview-tab="byok" aria-selected="false">BYOK &amp; Heimdall</button>
+            </div>
+            <span class="preview-note">Fictional demo telemetry · Mock mode</span>
+          </div>
+
+          <div class="preview-panel" data-preview-panel="printer">
+            <div class="preview-grid">
+              <div class="mini-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
+                  <strong>Bambu X1C (Mock Shop-01)</strong>
+                  <span class="badge ok">RUNNING</span>
+                </div>
+                <div style="font-size:var(--text-sm)"><code>shelf-corner-bracket-45mm.gcode.3mf</code></div>
+                <div class="progress-track" aria-hidden="true"><div class="progress-fill" style="width:64%"></div></div>
+                <div style="display:flex;justify-content:space-between;font-size:var(--text-xs);color:var(--ink-soft)">
+                  <span><strong>64%</strong> · Layer 154 / 240</span>
+                  <span>Nozzle 220°C · Bed 55°C</span>
+                </div>
+              </div>
+              <div class="mini-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px">
+                  <strong>Human-in-the-loop guardrail</strong>
+                  <span class="badge warn">START BLOCKED</span>
+                </div>
+                <p style="margin:0;font-size:var(--text-sm);color:var(--ink-soft)">
+                  <code>sendFile()</code> stages sliced prints to onboard storage via implicit FTPS :990. <code>startPrint()</code>, <code>pausePrint()</code>, and <code>stopPrint()</code> throw <code>NotSupportedError</code> so a maker always verifies the PEI plate first.
+                </p>
+              </div>
+            </div>
+            <div class="ams-row" aria-label="Simulated 4-slot AMS trays">
+              <div class="ams-slot"><span class="dot" style="background:#2D2D30"></span><strong>Slot 1 · PLA Matte</strong><div>Charcoal · 78%</div></div>
+              <div class="ams-slot"><span class="dot" style="background:#C85A28"></span><strong>Slot 2 · PLA Basic</strong><div>Terracotta · 62%</div></div>
+              <div class="ams-slot"><span class="dot" style="background:#3B6E8C"></span><strong>Slot 3 · PETG-HF</strong><div>Steel Blue · 91%</div></div>
+              <div class="ams-slot"><span class="dot" style="background:#E8DFC8"></span><strong>Slot 4 · PLA Matte</strong><div>Warm Ivory · 34%</div></div>
+            </div>
+          </div>
+
+          <div class="preview-panel" data-preview-panel="manifest" hidden>
+            <div class="preview-grid">
+              <div class="mini-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+                  <strong>MODELS.md licensing boundary</strong>
+                  <span class="badge info">Forward-only</span>
+                </div>
+                <p style="margin:0 0 10px;font-size:var(--text-sm);color:var(--ink-soft)">
+                  Personal MakerWorld/Printables downloads live in git-ignored <code>raws/</code> and <code>sliced/</code>. Self-modeled or MIT parts go in <code>owned/</code>.
+                </p>
+                <div style="display:grid;gap:6px;font-size:var(--text-xs)">
+                  <div><code>Plastic Scraper Blade</code> · <span class="badge ok">Printed</span> · Personal (git-ignored)</div>
+                  <div><code>Hanging Purge Chute V2</code> · <span class="badge info">Sliced</span> · Personal (git-ignored)</div>
+                  <div><code>Modular Cable Comb Clip</code> · <span class="badge ok">Printed</span> · MIT (Owned)</div>
+                </div>
+              </div>
+              <div class="mini-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+                  <strong>reconcile_models.py</strong>
+                  <span class="badge ember">Monotonic</span>
+                </div>
+                <pre style="padding:12px;border-radius:var(--radius-md);font-size:0.78rem">Checked 6 models.
+1 mismatch(es):
+  Hanging Purge Chute V2: ✅ -> 🎚️
+    (sliced/1056353-purge-chute.gcode.3mf)
+Run with --apply to update MODELS.md.</pre>
+              </div>
+            </div>
+          </div>
+
+          <div class="preview-panel" data-preview-panel="byok" hidden>
+            <div class="preview-grid">
+              <div class="mini-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+                  <strong>Portunus stdin key storage</strong>
+                  <span class="badge ok">Key configured</span>
+                </div>
+                <p style="margin:0;font-size:var(--text-sm);color:var(--ink-soft)">
+                  Keys pipe directly into <code>portunus drop dt-forge-byok-key --stdin</code>. Status checks inspect metadata only (<code>portunus list --json</code>); secret values never touch argv, logs, or the browser.
+                </p>
+              </div>
+              <div class="mini-card">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+                  <strong>Heimdall lane roster test</strong>
+                  <span class="badge info">3 lanes</span>
+                </div>
+                <div style="display:grid;gap:6px;font-size:var(--text-xs)">
+                  <div><code>claude-sonnet</code> — <span class="badge ok">healthy</span></div>
+                  <div><code>gemini-flash</code> — <span class="badge ok">healthy</span></div>
+                  <div><code>local-ollama</code> — <span class="badge warn">standby</span></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="capabilities" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Shipped Capabilities</div>
+          <h2>Four real pieces, zero vaporware</h2>
+          <p class="section-lead">Every module below is in the repository today with automated tests and clear boundaries.</p>
+        </div>
+        <div class="cap-grid">
+          <article class="cap-card">
+            <div class="eyebrow">app/</div>
+            <h3>BYOK Local App Shell</h3>
+            <p>Zero-dependency Node HTTP workbench for storing your provider API key or subscription token in Portunus and testing Heimdall's live routing lanes.</p>
+            <div class="cap-meta">
+              <span class="badge ok">10 tests passing</span>
+              <span class="badge info">DT_FORGE_MOCK=1 sandbox</span>
+            </div>
+          </article>
+          <article class="cap-card">
+            <div class="eyebrow">printer/</div>
+            <h3>Bambu X1C LAN-Mode Adapter</h3>
+            <p>Isolated MQTT-over-TLS (:8883) status &amp; AMS filament reader plus implicit FTPS (:990) file staging. Hardware verification pending; remote start/stop/pause explicitly disabled.</p>
+            <div class="cap-meta">
+              <span class="badge ok">14 tests passing</span>
+              <span class="badge warn">Hardware check pending</span>
+            </div>
+          </article>
+          <article class="cap-card">
+            <div class="eyebrow">scripts/reconcile_models.py</div>
+            <h3>Manifest &amp; Licensing Reconciliation</h3>
+            <p>Keeps <code>MODELS.md</code> in sync with local <code>raws/</code>, <code>sliced/</code>, and <code>print-log.md</code> evidence without ever regressing status or committing personal-license binaries.</p>
+            <div class="cap-meta">
+              <span class="badge ok">7 pytest tests passing</span>
+              <span class="badge ember">Monotonic promotion</span>
+            </div>
+          </article>
+          <article class="cap-card">
+            <div class="eyebrow">knowledge-base/entries.yaml</div>
+            <h3>Cited Slicer &amp; Algorithm Catalog</h3>
+            <p>Structured YAML catalog tracking adjacent tools with verified upstream links — seeded with <strong>WaveOverhangs</strong> (OrcaSlicer fork with Andersons &amp; Kaiser LaSO support-free overhang printing).</p>
+            <div class="cap-meta">
+              <span class="badge info">Machine-readable YAML</span>
+              <span class="badge ok">Verified citations</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Architecture &amp; Trust Model</div>
+          <h2>How data, secrets, and G-code stay in their lanes</h2>
+          <p class="section-lead">DT Forge handles shop-floor operations; CAD and AI 3D generation live in its sibling repo <code>model-forge</code>.</p>
+        </div>
+        <div class="arch-wrap">
+          <svg viewBox="0 0 920 150" width="100%" style="max-width:920px;height:auto;display:block;margin:0 auto" role="img" aria-label="DT Forge architecture: Maker and BYOK shell pipe secrets to Portunus, route through Heimdall, reconcile MODELS.md, and stage sliced files to Bambu X1C for human start">
+            <rect x="10" y="24" width="190" height="96" rx="10" fill="var(--bg)" stroke="var(--primary)" stroke-width="2"/>
+            <text x="105" y="56" text-anchor="middle" fill="var(--ink)" font-family="var(--font-heading)" font-size="15" font-weight="700">1. BYOK Shell</text>
+            <text x="105" y="78" text-anchor="middle" fill="var(--ink-soft)" font-family="var(--font-mono)" font-size="11">Portunus (stdin)</text>
+            <text x="105" y="96" text-anchor="middle" fill="var(--ink-soft)" font-family="var(--font-mono)" font-size="11">Heimdall lanes</text>
+
+            <line x1="200" y1="72" x2="246" y2="72" stroke="var(--border-strong)" stroke-width="2"/>
+            <polygon points="246,66 258,72 246,78" fill="var(--primary)"/>
+
+            <rect x="258" y="24" width="196" height="96" rx="10" fill="var(--bg)" stroke="var(--secondary)" stroke-width="2"/>
+            <text x="356" y="56" text-anchor="middle" fill="var(--ink)" font-family="var(--font-heading)" font-size="15" font-weight="700">2. Manifest &amp; KB</text>
+            <text x="356" y="78" text-anchor="middle" fill="var(--ink-soft)" font-family="var(--font-mono)" font-size="11">MODELS.md + print-log</text>
+            <text x="356" y="96" text-anchor="middle" fill="var(--ink-soft)" font-family="var(--font-mono)" font-size="11">raws/ &amp; sliced/ ignored</text>
+
+            <line x1="454" y1="72" x2="500" y2="72" stroke="var(--border-strong)" stroke-width="2"/>
+            <polygon points="500,66 512,72 500,78" fill="var(--primary)"/>
+
+            <rect x="512" y="24" width="196" height="96" rx="10" fill="var(--bg)" stroke="var(--secondary)" stroke-width="2"/>
+            <text x="610" y="56" text-anchor="middle" fill="var(--ink)" font-family="var(--font-heading)" font-size="15" font-weight="700">3. Printer Link</text>
+            <text x="610" y="78" text-anchor="middle" fill="var(--ink-soft)" font-family="var(--font-mono)" font-size="11">MQTT :8883 read-only</text>
+            <text x="610" y="96" text-anchor="middle" fill="var(--ink-soft)" font-family="var(--font-mono)" font-size="11">FTPS :990 stage file</text>
+
+            <line x1="708" y1="72" x2="754" y2="72" stroke="var(--border-strong)" stroke-width="2"/>
+            <polygon points="754,66 766,72 754,78" fill="var(--primary)"/>
+
+            <rect x="766" y="24" width="144" height="96" rx="10" fill="var(--primary-tint)" stroke="var(--primary)" stroke-width="2"/>
+            <text x="838" y="56" text-anchor="middle" fill="var(--primary)" font-family="var(--font-heading)" font-size="15" font-weight="700">4. Human</text>
+            <text x="838" y="78" text-anchor="middle" fill="var(--ink)" font-family="var(--font-mono)" font-size="11">Check PEI plate</text>
+            <text x="838" y="96" text-anchor="middle" fill="var(--ink)" font-family="var(--font-mono)" font-size="11">Tap Start on X1C</text>
+          </svg>
+          <div class="arch-steps">
+            <div class="arch-step"><strong>Zero secret leaks</strong><p>Keys pipe on stdin to Portunus and never enter git, argv, or browser storage.</p></div>
+            <div class="arch-step"><strong>Zero binary redistribution</strong><p>Personal MakerWorld STLs stay local in git-ignored folders; only manifests commit.</p></div>
+            <div class="arch-step"><strong>Isolated LAN adapter</strong><p>Community X1C protocol lives behind one module that degrades cleanly on firmware drift.</p></div>
+            <div class="arch-step"><strong>Physical start only</strong><p>Start, pause, and stop reject with <code>NotSupportedError</code> by design.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="quickstart" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">60-Second Quickstart</div>
+          <h2>Install and run locally</h2>
+          <p class="section-lead">Requires Node 20+ for the app shell and printer adapter, and Python 3.11+ for manifest reconciliation.</p>
+        </div>
+        <div class="code-box">
+          <div class="code-top">
+            <div class="tab-list" role="tablist" aria-label="Quickstart commands">
+              <button type="button" class="tab-btn" role="tab" data-qs-tab="app" aria-selected="true">BYOK App Shell</button>
+              <button type="button" class="tab-btn" role="tab" data-qs-tab="manifest" aria-selected="false">Reconcile Manifest</button>
+              <button type="button" class="tab-btn" role="tab" data-qs-tab="printer" aria-selected="false">Printer Link</button>
+            </div>
+            <button type="button" id="copy-qs" class="copy-btn">Copy</button>
+          </div>
+          <pre><code id="qs-code"># Clone and run the zero-dependency BYOK workbench locally
+git clone https://github.com/mdostal/dt-forge.git
+cd dt-forge/app
+DT_FORGE_MOCK=1 npm start
+# Open http://localhost:4173</code></pre>
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>DT Forge</strong> · AI-assisted 3D-printing shop floor for Bambu X1C makers · MIT License
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/mdostal/dt-forge" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://tools.mdostal.com" target="_blank" rel="noopener noreferrer">tools.mdostal.com</a>
+        <a href="#quickstart">Quickstart</a>
+      </div>
+    </div>
+  </footer>
+  <script src="assets/site.js"></script>
 </body>
 </html>

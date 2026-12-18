@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DT Forge — Shop-Floor Manifest</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/tokens.css">
+  <link rel="stylesheet" href="/assets/app.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/logo.svg" alt="" width="30" height="30">
+        <span>DT Forge</span>
+        <span class="brand-sub">Shop Floor</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/">BYOK Setup</a>
+        <a href="/models" aria-current="page">Manifest</a>
+        <a href="/printer">Printer Link</a>
+        <a href="/knowledge">Knowledge Base</a>
+      </nav>
+      <div class="header-actions">
+        <button id="theme-toggle" class="theme-btn" type="button" aria-pressed="false">Dark mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div id="models-page" style="display:grid;gap:24px">
+      <div class="page-head">
+        <div>
+          <div class="eyebrow">MODELS.md · Licensing-Safe Pipeline</div>
+          <h1>Shop-floor manifest</h1>
+          <p class="lead">Personal-license downloads stay in git-ignored <code>raws/</code> and <code>sliced/</code> folders. Only owned models go into git. Status moves forward only: To pull → In raws → Sliced → Printed.</p>
+        </div>
+        <button id="run-reconcile" type="button" class="btn btn-primary">Check disk reconciliation</button>
+      </div>
+
+      <div id="reconcile-out" class="status-box" role="status" aria-live="polite" hidden></div>
+
+      <section class="grid-4" aria-label="Pipeline counts">
+        <div class="stat-card"><div class="stat-label">Tracked models</div><div class="stat-val" id="stat-total">—</div><div class="stat-meta">In manifest</div></div>
+        <div class="stat-card"><div class="stat-label">In raws</div><div class="stat-val" id="stat-raws">—</div><div class="stat-meta">Ready to slice</div></div>
+        <div class="stat-card"><div class="stat-label">Sliced</div><div class="stat-val" id="stat-sliced">—</div><div class="stat-meta">.gcode.3mf ready</div></div>
+        <div class="stat-card"><div class="stat-label">Printed</div><div class="stat-val" id="stat-printed">—</div><div class="stat-meta">Logged in print-log.md</div></div>
+      </section>
+
+      <section class="card" aria-labelledby="manifest-list-heading">
+        <h2 id="manifest-list-heading">Model queue</h2>
+        <div class="filter-bar" role="group" aria-label="Filter models by pipeline stage">
+          <button type="button" class="chip-btn" data-status-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="chip-btn" data-status-filter="to_pull" aria-pressed="false">To pull</button>
+          <button type="button" class="chip-btn" data-status-filter="in_raws" aria-pressed="false">In raws</button>
+          <button type="button" class="chip-btn" data-status-filter="sliced" aria-pressed="false">Sliced</button>
+          <button type="button" class="chip-btn" data-status-filter="printed" aria-pressed="false">Printed</button>
+        </div>
+        <div class="table-wrap">
+          <table class="responsive-table">
+            <thead>
+              <tr><th>Model</th><th>Category</th><th>License boundary</th><th>Stage</th><th>Creator</th></tr>
+            </thead>
+            <tbody id="models-tbody">
+              <tr><td colspan="5">Loading manifest…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="log-heading">
+        <h2 id="log-heading">Recent print log</h2>
+        <p class="hint" style="margin-bottom:12px">Matches <code>print-log.md</code>. Textured PEI plate note: wash with warm water and dish soap (never alcohol) and use a printed plastic scraper blade.</p>
+        <div class="table-wrap">
+          <table class="responsive-table">
+            <thead>
+              <tr><th>Date</th><th>Model</th><th>Plate / Filament</th><th>Settings</th><th>Result</th></tr>
+            </thead>
+            <tbody id="print-log-tbody">
+              <tr><td colspan="5">Loading print log…</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>DT Forge · Reconcile locally with <code>python3 scripts/reconcile_models.py --apply</code></span>
+      <span><a href="/">Back to BYOK Setup</a> · <a href="/printer">Printer Link</a></span>
+    </div>
+  </footer>
+  <script src="/assets/app.js"></script>
+</body>
+</html>
