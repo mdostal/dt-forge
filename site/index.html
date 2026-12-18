@@ -189,7 +189,7 @@ Run with --apply to update MODELS.md.</pre>
           <article class="cap-card">
             <div class="eyebrow">printer/</div>
             <h3>Bambu X1C LAN-Mode Adapter</h3>
-            <p>Isolated MQTT-over-TLS (:8883) status &amp; AMS filament reader plus implicit FTPS (:990) file staging. Hardware verification pending; remote start/stop/pause explicitly disabled.</p>
+            <p>Securely read printer status and filament levels over LAN, and stage files for printing. For safety, printing must be started physically on the machine.</p>
             <div class="cap-meta">
               <span class="badge ok">14 tests passing</span>
               <span class="badge warn">Hardware check pending</span>
@@ -198,7 +198,7 @@ Run with --apply to update MODELS.md.</pre>
           <article class="cap-card">
             <div class="eyebrow">scripts/reconcile_models.py</div>
             <h3>Manifest &amp; Licensing Reconciliation</h3>
-            <p>Keeps <code>MODELS.md</code> in sync with local <code>raws/</code>, <code>sliced/</code>, and <code>print-log.md</code> evidence without ever regressing status or committing personal-license binaries.</p>
+            <p>Automatically keeps your print manifest updated based on local files, without ever uploading or sharing your personal-license 3D models.</p>
             <div class="cap-meta">
               <span class="badge ok">7 pytest tests passing</span>
               <span class="badge ember">Monotonic promotion</span>
@@ -225,7 +225,7 @@ Run with --apply to update MODELS.md.</pre>
           <p class="section-lead">DT Forge handles shop-floor operations; CAD and AI 3D generation live in its sibling repo <code>model-forge</code>.</p>
         </div>
         <div class="arch-wrap">
-          <svg viewBox="0 0 920 150" width="100%" style="max-width:920px;height:auto;display:block;margin:0 auto" role="img" aria-label="DT Forge architecture: Maker and BYOK shell pipe secrets to Portunus, route through Heimdall, reconcile MODELS.md, and stage sliced files to Bambu X1C for human start">
+          <svg viewBox="0 0 920 150" width="100%" style="max-width:920px;height:auto;display:block;margin:0 auto" class="desktop-diagram" role="img" aria-label="DT Forge architecture: Maker and BYOK shell pipe secrets to Portunus, route through Heimdall, reconcile MODELS.md, and stage sliced files to Bambu X1C for human start">
             <rect x="10" y="24" width="190" height="96" rx="10" fill="var(--bg)" stroke="var(--primary)" stroke-width="2"/>
             <text x="105" y="56" text-anchor="middle" fill="var(--ink)" font-family="var(--font-heading)" font-size="15" font-weight="700">1. BYOK Shell</text>
             <text x="105" y="78" text-anchor="middle" fill="var(--ink-soft)" font-family="var(--font-mono)" font-size="11">Portunus (stdin)</text>
@@ -255,6 +255,13 @@ Run with --apply to update MODELS.md.</pre>
             <text x="838" y="78" text-anchor="middle" fill="var(--ink)" font-family="var(--font-mono)" font-size="11">Check PEI plate</text>
             <text x="838" y="96" text-anchor="middle" fill="var(--ink)" font-family="var(--font-mono)" font-size="11">Tap Start on X1C</text>
           </svg>
+    <div class="mobile-diagram">
+      <div class="arch-step"><strong>1. BYOK Shell</strong><br>Keys pipe on stdin to Portunus</div>
+      <div class="arch-step"><strong>2. Manifest & KB</strong><br>MODELS.md + print-log</div>
+      <div class="arch-step"><strong>3. Printer Link</strong><br>MQTT/FTPS LAN mode</div>
+      <div class="arch-step"><strong>4. Human</strong><br>Tap Start on X1C</div>
+    </div>
+    
           <div class="arch-steps">
             <div class="arch-step"><strong>Zero secret leaks</strong><p>Keys pipe on stdin to Portunus and never enter git, argv, or browser storage.</p></div>
             <div class="arch-step"><strong>Zero binary redistribution</strong><p>Personal MakerWorld STLs stay local in git-ignored folders; only manifests commit.</p></div>

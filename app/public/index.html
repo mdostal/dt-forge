@@ -26,6 +26,8 @@
         <a href="/knowledge">Knowledge Base</a>
       </nav>
       <div class="header-actions">
+        <a href="https://mdostal.github.io/dt-forge/" target="_blank" rel="noopener noreferrer" style="font-size:var(--text-sm); font-weight:500; text-decoration:none; color:var(--ink);">Docs</a>
+        <a href="https://github.com/mdostal/dt-forge" target="_blank" rel="noopener noreferrer" style="font-size:var(--text-sm); font-weight:500; text-decoration:none; color:var(--ink);">GitHub</a>
         <button id="theme-toggle" class="theme-btn" type="button" aria-pressed="false">Dark mode</button>
       </div>
     </div>
@@ -36,7 +38,15 @@
       <div>
         <div class="eyebrow">Local App Shell · Portunus + Heimdall</div>
         <h1>BYOK setup</h1>
-        <p class="lead">Bring your own API key or subscription token. Keys pipe directly into Portunus on stdin and route through Heimdall — nothing else in DT Forge reads or stores secret material.</p>
+        <p class="lead">DT Forge is your local companion for managing Bambu X1C 3D printers and personal STLs. Connect your API key securely to start analyzing models and tracking prints without leaking data.</p>
+        <div class="quickstart" style="margin: 16px 0; padding: 16px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-md);">
+          <h3 style="margin-top:0; font-size:var(--text-sm);">Quickstart</h3>
+          <ol style="margin-bottom:0; padding-left:20px; font-size:var(--text-sm);">
+            <li><strong>Save your key</strong> below (it stays on your machine).</li>
+            <li><strong>Stage sliced files</strong> in the Printer Link.</li>
+            <li><strong>Start the print</strong> manually on the physical X1C.</li>
+          </ol>
+        </div>
       </div>
       <span class="badge info" id="config-pill" role="status" aria-live="polite">Checking status…</span>
     </div>
@@ -52,7 +62,7 @@
               <input type="password" id="key" name="key" placeholder="sk-... or provider token" autocomplete="off" spellcheck="false">
               <button type="button" id="toggle-key-vis" class="btn btn-secondary" aria-pressed="false" aria-controls="key">Show</button>
             </div>
-            <p class="hint">Stored locally via <code>portunus drop dt-forge-byok-key --stdin</code>. Never passed in argv or written to repo files.</p>
+            <p class="hint">Stored locally in your secure vault (Portunus). Never saved to git or visible to other apps.</p>
           </div>
           <div class="btn-row">
             <button id="save" type="submit" class="btn btn-primary">Save key</button>
