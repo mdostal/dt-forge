@@ -1,0 +1,116 @@
+/* DT Forge Design Tokens — synced with .pHive/brand/tokens.json */
+:root {
+  --font-heading: "Space Grotesk", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5rem;
+  --text-2xl: 2rem;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-12: 48px;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 14px;
+  --radius-full: 9999px;
+
+  --motion-fast: 140ms;
+  --motion-base: 240ms;
+  --motion-slow: 420ms;
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Light theme — Drafting Parchment (all pairs >= 5.5:1 WCAG AA/AAA) */
+  --bg: #F6F0E4;
+  --surface: #FFFDF9;
+  --surface-subtle: #EAE0CE;
+  --ink: #1E1915;
+  --ink-soft: #574B3E;
+  --border: #C9B99B;
+  --border-strong: #9C8A6B;
+
+  --primary: #A83E0E;
+  --primary-hover: #8B320A;
+  --primary-fg: #FFFBF5;
+  --primary-tint: #F7E4D8;
+
+  --secondary: #235566;
+  --secondary-tint: #DCECF0;
+
+  --ok: #1C6638;
+  --ok-tint: #DDF0E4;
+  --warn: #824D00;
+  --warn-tint: #F7E8CC;
+  --err: #A62019;
+  --err-tint: #F9DFDD;
+
+  --shadow-sm: 0 1px 2px rgba(30, 25, 21, 0.06);
+  --shadow-md: 0 6px 20px rgba(30, 25, 21, 0.08);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #141210;
+    --surface: #1E1A16;
+    --surface-subtle: #28221D;
+    --ink: #F2EAE0;
+    --ink-soft: #C2B6A6;
+    --border: #3D342A;
+    --border-strong: #5E5041;
+
+    --primary: #FF9248;
+    --primary-hover: #FFA86B;
+    --primary-fg: #141210;
+    --primary-tint: #382315;
+
+    --secondary: #73CBE3;
+    --secondary-tint: #182C33;
+
+    --ok: #6BD694;
+    --ok-tint: #152E20;
+    --warn: #F5BC52;
+    --warn-tint: #332610;
+    --err: #FF857D;
+    --err-tint: #361918;
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg: #141210;
+  --surface: #1E1A16;
+  --surface-subtle: #28221D;
+  --ink: #F2EAE0;
+  --ink-soft: #C2B6A6;
+  --border: #3D342A;
+  --border-strong: #5E5041;
+
+  --primary: #FF9248;
+  --primary-hover: #FFA86B;
+  --primary-fg: #141210;
+  --primary-tint: #382315;
+
+  --secondary: #73CBE3;
+  --secondary-tint: #182C33;
+
+  --ok: #6BD694;
+  --ok-tint: #152E20;
+  --warn: #F5BC52;
+  --warn-tint: #332610;
+  --err: #FF857D;
+  --err-tint: #361918;
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.4);
+}

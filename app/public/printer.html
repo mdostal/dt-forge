@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DT Forge — Bambu X1C Printer Link</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/tokens.css">
+  <link rel="stylesheet" href="/assets/app.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/logo.svg" alt="" width="30" height="30">
+        <span>DT Forge</span>
+        <span class="brand-sub">Shop Floor</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/">BYOK Setup</a>
+        <a href="/models">Manifest</a>
+        <a href="/printer" aria-current="page">Printer Link</a>
+        <a href="/knowledge">Knowledge Base</a>
+      </nav>
+      <div class="header-actions">
+        <a href="https://mdostal.github.io/dt-forge/" target="_blank" rel="noopener noreferrer" style="font-size:var(--text-sm); font-weight:500; text-decoration:none; color:var(--ink);">Docs</a>
+        <a href="https://github.com/mdostal/dt-forge" target="_blank" rel="noopener noreferrer" style="font-size:var(--text-sm); font-weight:500; text-decoration:none; color:var(--ink);">GitHub</a>
+        <button id="theme-toggle" class="theme-btn" type="button" aria-pressed="false">Dark mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div id="printer-page" style="display:grid;gap:24px">
+      <div class="page-head">
+        <div>
+          <div class="eyebrow">printer/ · Bambu X1C LAN-Mode Adapter</div>
+          <h1 id="printer-name">Bambu X1C Printer Link</h1>
+          <p class="lead">Read-only telemetry (MQTT over TLS :8883) and safe file staging (implicit FTPS :990). Built and unit-tested; hardware verification remains opt-in.</p>
+        </div>
+        <span class="badge warn">Simulated X1C · Mock telemetry</span>
+      </div>
+
+      <div class="grid-2">
+        <section class="card" aria-labelledby="job-heading">
+          <div class="page-head" style="margin-bottom:10px">
+            <h2 id="job-heading" style="margin:0">Active job status</h2>
+            <span class="badge ok" id="printer-state">RUNNING</span>
+          </div>
+          <p style="margin:0 0 6px"><strong id="printer-job">Loading…</strong></p>
+          <div class="progress-track" role="progressbar" aria-label="Print progress"><div class="progress-fill" id="printer-progress-bar" style="width:0%"></div></div>
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:var(--text-sm)">
+            <strong id="printer-progress-val">—</strong>
+            <span id="printer-layers" class="hint">—</span>
+          </div>
+          <p id="printer-temps" class="hint" style="margin-top:10px">—</p>
+          <p class="hint" style="margin-top:8px">Endpoint: <code id="printer-endpoint">—</code></p>
+        </section>
+
+        <section class="card" aria-labelledby="safety-heading">
+          <h2 id="safety-heading">Human-in-the-loop safety guardrail</h2>
+          <p class="lead" style="font-size:var(--text-sm);margin-bottom:12px">Agents may inspect status, read AMS trays, and stage a sliced file onto the printer's storage. They can never start, pause, or stop physical motion.</p>
+          <div class="status-box warn" style="margin-top:0">
+            <strong>Blocked by design (<code>NotSupportedError</code>):</strong> <code>startPrint()</code>, <code>pausePrint()</code>, and <code>stopPrint()</code> reject immediately so a human always inspects the PEI plate before heating.
+          </div>
+        </section>
+      </div>
+
+      <section class="card" aria-labelledby="ams-heading">
+        <h2 id="ams-heading">AMS filament trays (4-slot inventory)</h2>
+        <div id="ams-grid" class="grid-4" style="margin-top:14px">
+          <div class="ams-tray">Loading AMS trays…</div>
+        </div>
+      </section>
+
+      <section class="card" aria-labelledby="stage-heading">
+        <h2 id="stage-heading">Stage sliced file for human start</h2>
+        <p class="hint" style="margin-bottom:14px">Mirrors <code>adapter.sendFile(localPath)</code> via implicit FTPS :990. In this shell, staging writes to the simulated queue only — never to a real printer.</p>
+        <form id="queue-form" novalidate>
+          <div class="field">
+            <label for="gcode-file">Sliced filename (.gcode.3mf)</label>
+            <div class="input-row">
+              <input type="text" id="gcode-file" name="filename" placeholder="e.g. cable-comb-clip.gcode.3mf" autocomplete="off">
+              <button type="submit" class="btn btn-primary">Stage file</button>
+            </div>
+          </div>
+        </form>
+        <div id="queue-result" class="status-box" role="status" aria-live="polite" hidden></div>
+        <h3 style="margin-top:18px">Staged on printer storage (mock)</h3>
+        <ul id="staged-list" style="margin:8px 0 0;padding-left:20px;font-size:var(--text-sm);color:var(--ink-soft)">
+          <li>Loading queue…</li>
+        </ul>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>DT Forge · Real printer credentials live only in Portunus (<code>dt-forge-printer-host/-serial/-access-code</code>)</span>
+      <span><a href="/">Back to BYOK Setup</a> · <a href="/models">Manifest</a></span>
+    </div>
+  </footer>
+  <script src="/assets/app.js"></script>
+</body>
+</html>

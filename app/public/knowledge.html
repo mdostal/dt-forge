@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DT Forge — Knowledge Base</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/tokens.css">
+  <link rel="stylesheet" href="/assets/app.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/logo.svg" alt="" width="30" height="30">
+        <span>DT Forge</span>
+        <span class="brand-sub">Shop Floor</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/">BYOK Setup</a>
+        <a href="/models">Manifest</a>
+        <a href="/printer">Printer Link</a>
+        <a href="/knowledge" aria-current="page">Knowledge Base</a>
+      </nav>
+      <div class="header-actions">
+        <a href="https://mdostal.github.io/dt-forge/" target="_blank" rel="noopener noreferrer" style="font-size:var(--text-sm); font-weight:500; text-decoration:none; color:var(--ink);">Docs</a>
+        <a href="https://github.com/mdostal/dt-forge" target="_blank" rel="noopener noreferrer" style="font-size:var(--text-sm); font-weight:500; text-decoration:none; color:var(--ink);">GitHub</a>
+        <button id="theme-toggle" class="theme-btn" type="button" aria-pressed="false">Dark mode</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <div id="knowledge-page" style="display:grid;gap:24px">
+      <div class="page-head">
+        <div>
+          <div class="eyebrow">knowledge-base/entries.yaml</div>
+          <h1>Slicer &amp; tool knowledge base</h1>
+          <p class="lead">Machine-readable catalog of adjacent 3D-printing tools, slicer forks, and algorithms tracked with verified upstream citations so research never disappears into chat history.</p>
+        </div>
+        <span class="badge info">Schema: YAML · Cited</span>
+      </div>
+
+      <div id="kb-entries" style="display:grid;gap:18px">
+        <div class="card">Loading knowledge-base entries…</div>
+      </div>
+
+      <section class="card" aria-labelledby="kb-lifecycle-heading">
+        <h2 id="kb-lifecycle-heading">Evaluation status lifecycle</h2>
+        <p class="hint" style="margin-bottom:14px">Every entry in <code>knowledge-base/entries.yaml</code> carries verified <code>sources: []</code> links and advances through four stages:</p>
+        <div class="grid-4">
+          <div class="stat-card"><div class="stat-label">1. reference</div><div class="stat-meta">Logged with sources; not yet benchmarked on hardware.</div></div>
+          <div class="stat-card"><div class="stat-label">2. evaluating</div><div class="stat-meta">Actively researching tunables and slicer compatibility.</div></div>
+          <div class="stat-card"><div class="stat-label">3. testing</div><div class="stat-meta">Installed and running test prints on the Bambu X1C.</div></div>
+          <div class="stat-card"><div class="stat-label">4. integrated</div><div class="stat-meta">Wired into the DT Forge shop-floor workflow.</div></div>
+        </div>
+      </section>
+    </div>
+    <section class="card" style="margin-top: 24px;">
+      <h2>Next steps</h2>
+      <div style="display:flex; gap:12px; margin-top:16px;">
+        <a href="/models" class="btn btn-primary" style="text-decoration:none;">Go to Manifest</a>
+        <a href="/printer" class="btn btn-secondary" style="text-decoration:none;">Go to Printer Link</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>DT Forge · Append new entries to <code>knowledge-base/entries.yaml</code></span>
+      <span><a href="/">Back to BYOK Setup</a> · <a href="/printer">Printer Link</a></span>
+    </div>
+  </footer>
+  <script src="/assets/app.js"></script>
+</body>
+</html>
