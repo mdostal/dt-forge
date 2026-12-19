@@ -1,33 +1,14 @@
-// Shared client interactions for DT Forge local workbench
+// Shared client interactions for DT Forge local workbench (loaded as a module)
+import { initTheme } from './theme.js';
+
 (function () {
-  const root = document.documentElement;
-  const savedTheme = localStorage.getItem('dt-forge-theme');
-  if (savedTheme === 'light' || savedTheme === 'dark') {
-    root.setAttribute('data-theme', savedTheme);
-  }
-
-  function currentTheme() {
-    const attr = root.getAttribute('data-theme');
-    if (attr === 'light' || attr === 'dark') return attr;
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  }
-
-  const themeBtn = document.getElementById('theme-toggle');
-  function syncThemeBtn() {
-    if (!themeBtn) return;
-    const dark = currentTheme() === 'dark';
-    themeBtn.textContent = dark ? 'Light mode' : 'Dark mode';
-    themeBtn.setAttribute('aria-pressed', String(dark));
-  }
-  if (themeBtn) {
-    syncThemeBtn();
-    themeBtn.addEventListener('click', () => {
-      const next = currentTheme() === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', next);
-      localStorage.setItem('dt-forge-theme', next);
-      syncThemeBtn();
-    });
-  }
+  // The theme button changes the theme through the motion kit's wipe: see theme.js.
+  initTheme({
+    root: document.documentElement,
+    button: document.getElementById('theme-toggle'),
+    storage: window.localStorage,
+    matchMedia: window.matchMedia.bind(window),
+  });
 
   // Page 1: BYOK Setup (/)
   const byokForm = document.getElementById('byok-form');

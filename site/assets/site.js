@@ -16,13 +16,45 @@
     themeBtn.textContent = dark ? 'Light mode' : 'Dark mode';
     themeBtn.setAttribute('aria-pressed', String(dark));
   }
+  // The dostal-tools motion kit (28 KB) loads when the page is idle, or sooner when the theme button is
+  // hovered or focused. A click that beats it still changes the theme, just without the wipe.
+  let kit = null;
+  const loadKit = () => import('./motion-kit.js').then((m) => { kit = m; return m; }, () => null);
+  window.addEventListener('load', () => (window.requestIdleCallback || ((fn) => setTimeout(fn, 1500)))(() => loadKit()));
+  const reduced = () => root.dataset.motion === 'reduce' || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   if (themeBtn) {
     syncTheme();
-    themeBtn.addEventListener('click', () => {
+    ['pointerenter', 'focus', 'touchstart'].forEach((type) => themeBtn.addEventListener(type, loadKit, { once: true, passive: true }));
+    themeBtn.addEventListener('click', (event) => {
       const next = currentTheme() === 'dark' ? 'light' : 'dark';
-      root.setAttribute('data-theme', next);
-      localStorage.setItem('dt-forge-site-theme', next);
-      syncTheme();
+      const apply = () => {
+        root.setAttribute('data-theme', next);
+        try { localStorage.setItem('dt-forge-site-theme', next); } catch (e) { /* private mode */ }
+        syncTheme();
+      };
+      // The new theme spreads from the button (the kit's themeWipe); under reduced motion it just changes.
+      if (kit) kit.themeWipe(apply, { from: event }); else apply();
+    });
+  }
+
+  // Scroll reveals: only what starts below the first screen waits, so nothing on screen ever blinks out.
+  if ('IntersectionObserver' in window && !reduced()) {
+    const items = Array.from(document.querySelectorAll('.section-head, .cap-card, .arch-step, .preview-shell'))
+      .filter((el) => el.getBoundingClientRect().top > window.innerHeight);
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        io.unobserve(entry.target);
+        entry.target.classList.add('rv-in');
+        setTimeout(() => entry.target.classList.remove('rv-wait', 'rv-in'), 900);
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    items.forEach((el) => {
+      const sibs = Array.from(el.parentElement.children).filter((c) => items.includes(c));
+      el.style.setProperty('--rv-i', String(Math.min(sibs.indexOf(el), 5)));
+      el.classList.add('rv-wait');
+      io.observe(el);
     });
   }
 
@@ -73,7 +105,13 @@ cd printer && npm test`,
     copyBtn.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(qCode.textContent);
-        copyBtn.textContent = 'Copied';
+        // The kit's check draws itself beside the word (already drawn under reduced motion).
+        const k = kit || await loadKit();
+        if (k) {
+          const tick = k.checkmark();
+          copyBtn.replaceChildren(tick, ' Copied');
+          k.drawCheck(tick);
+        } else copyBtn.textContent = 'Copied';
         setTimeout(() => { copyBtn.textContent = 'Copy'; }, 1800);
       } catch {
         copyBtn.textContent = 'Select & copy';
