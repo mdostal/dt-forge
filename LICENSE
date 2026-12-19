@@ -1,3 +1,10 @@
+NOTE: This MIT license covers the DT Forge code only: app/, printer/, scripts/,
+tests/, knowledge-base/, site/ and the docs. It does not cover any 3D model.
+Models in raws/ and sliced/ are third-party downloads and keep their original
+license and source (see MODELS.md and raws/LICENSE.md). Models designed by Mathew
+Dostal are not relicensed here: they are CC BY-NC-SA 4.0, each with its own
+LICENSE.md (see mdostal/model-forge).
+
 MIT License
 
 Copyright (c) 2026 Mathew Dostal

@@ -7,7 +7,7 @@
   "scripts": {
     "test": "node --test test/*.test.js"
   },
-  "license": "UNLICENSED",
+  "license": "MIT",
   "dependencies": {
     "basic-ftp": "^6.2.1",
     "mqtt": "^5.15.2"
