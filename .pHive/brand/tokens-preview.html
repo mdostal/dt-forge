@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DT Forge — Design Tokens Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+  body { margin:0; background:#F6F0E4; color:#1E1915; font:15px/1.5 "Inter",system-ui,sans-serif; padding:40px 24px 80px; }
+  main { max-width:1080px; margin:0 auto; display:grid; gap:36px; }
+  h1,h2 { font-family:"Space Grotesk",system-ui,sans-serif; margin:0 0 14px; }
+  section { background:#FFFDF9; border:1px solid #C9B99B; border-radius:14px; padding:24px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:12px; }
+  .tok { border:1px solid #C9B99B; border-radius:8px; padding:10px; background:#F6F0E4; display:grid; gap:4px; }
+  .sw { height:48px; border-radius:6px; border:1px solid rgba(0,0,0,0.1); }
+  code { font:500 12px/1.4 "JetBrains Mono",monospace; color:#235566; }
+  .tok span { font-size:12px; color:#574B3E; }
+  .trow { display:flex; align-items:baseline; gap:16px; padding:8px 0; border-bottom:1px solid #C9B99B; }
+  .trow code { width:210px; flex-shrink:0; }
+  .srow { display:flex; flex-wrap:wrap; gap:18px; align-items:flex-end; }
+  .sbox { display:grid; justify-items:center; gap:4px; font-size:12px; color:#574B3E; }
+  pre { background:#141210; color:#F2EAE0; padding:16px; border-radius:8px; overflow:auto; font:12px/1.5 "JetBrains Mono",monospace; }
+</style>
+</head>
+<body>
+<main>
+  <div><h1>DT Forge — Design Tokens</h1><p style="color:#574B3E;margin:0">W3C Design Token JSON rendered in use.</p></div>
+  <section><h2>Color Tokens</h2><div class="grid"><div class="tok"><div class="sw" style="background:#A83E0E"></div><strong>color.primary</strong><code>#A83E0E</code><span>Forge Ember — light primary CTA and accent</span></div><div class="tok"><div class="sw" style="background:#8B320A"></div><strong>color.primary-hover</strong><code>#8B320A</code><span>Forge Ember hover state</span></div><div class="tok"><div class="sw" style="background:#FF9248"></div><strong>color.primary-dark</strong><code>#FF9248</code><span>Forge Ember — dark theme accent</span></div><div class="tok"><div class="sw" style="background:#FFA86B"></div><strong>color.primary-dark-hover</strong><code>#FFA86B</code><span>Forge Ember dark hover state</span></div><div class="tok"><div class="sw" style="background:#235566"></div><strong>color.secondary</strong><code>#235566</code><span>Extruder Slate — light secondary accent</span></div><div class="tok"><div class="sw" style="background:#73CBE3"></div><strong>color.secondary-dark</strong><code>#73CBE3</code><span>Extruder Slate — dark secondary accent</span></div><div class="tok"><div class="sw" style="background:#1E1915"></div><strong>color.neutral</strong><code>#1E1915</code><span>Carbon Ink — light primary text</span></div><div class="tok"><div class="sw" style="background:#574B3E"></div><strong>color.neutral-soft</strong><code>#574B3E</code><span>Carbon Ink Soft — light muted text</span></div><div class="tok"><div class="sw" style="background:#F2EAE0"></div><strong>color.neutral-dark</strong><code>#F2EAE0</code><span>Parchment Ink — dark primary text</span></div><div class="tok"><div class="sw" style="background:#C2B6A6"></div><strong>color.neutral-dark-soft</strong><code>#C2B6A6</code><span>Parchment Ink Soft — dark muted text</span></div><div class="tok"><div class="sw" style="background:#F6F0E4"></div><strong>color.surface</strong><code>#F6F0E4</code><span>Drafting Parchment — light page ground</span></div><div class="tok"><div class="sw" style="background:#FFFDF9"></div><strong>color.surface-card</strong><code>#FFFDF9</code><span>Light elevated card surface</span></div><div class="tok"><div class="sw" style="background:#EAE0CE"></div><strong>color.surface-subtle</strong><code>#EAE0CE</code><span>Light recessed surface</span></div><div class="tok"><div class="sw" style="background:#141210"></div><strong>color.surface-dark</strong><code>#141210</code><span>Carbon Bed — dark page ground</span></div><div class="tok"><div class="sw" style="background:#1E1A16"></div><strong>color.surface-dark-card</strong><code>#1E1A16</code><span>Dark elevated card surface</span></div><div class="tok"><div class="sw" style="background:#28221D"></div><strong>color.surface-dark-subtle</strong><code>#28221D</code><span>Dark recessed surface</span></div><div class="tok"><div class="sw" style="background:#C9B99B"></div><strong>color.border</strong><code>#C9B99B</code><span>Brass Rule — light divider</span></div><div class="tok"><div class="sw" style="background:#3D342A"></div><strong>color.border-dark</strong><code>#3D342A</code><span>Brass Rule — dark divider</span></div><div class="tok"><div class="sw" style="background:#1C6638"></div><strong>color.success</strong><code>#1C6638</code><span>Filament Green — light success</span></div><div class="tok"><div class="sw" style="background:#6BD694"></div><strong>color.success-dark</strong><code>#6BD694</code><span>Filament Green — dark success</span></div><div class="tok"><div class="sw" style="background:#824D00"></div><strong>color.warning</strong><code>#824D00</code><span>Bed Amber — light warning</span></div><div class="tok"><div class="sw" style="background:#F5BC52"></div><strong>color.warning-dark</strong><code>#F5BC52</code><span>Bed Amber — dark warning</span></div><div class="tok"><div class="sw" style="background:#A62019"></div><strong>color.danger</strong><code>#A62019</code><span>Thermal Red — light error</span></div><div class="tok"><div class="sw" style="background:#FF857D"></div><strong>color.danger-dark</strong><code>#FF857D</code><span>Thermal Red — dark error</span></div></div></section>
+  <section><h2>Typography Scale</h2><div class="trow"><code>typography.scale-xs (12px)</code><span style="font-size:12px;font-weight:600">DT Forge Shop Floor</span></div><div class="trow"><code>typography.scale-sm (14px)</code><span style="font-size:14px;font-weight:600">DT Forge Shop Floor</span></div><div class="trow"><code>typography.scale-base (16px)</code><span style="font-size:16px;font-weight:600">DT Forge Shop Floor</span></div><div class="trow"><code>typography.scale-lg (20px)</code><span style="font-size:20px;font-weight:600">DT Forge Shop Floor</span></div><div class="trow"><code>typography.scale-xl (24px)</code><span style="font-size:24px;font-weight:600">DT Forge Shop Floor</span></div><div class="trow"><code>typography.scale-2xl (32px)</code><span style="font-size:32px;font-weight:600">DT Forge Shop Floor</span></div><div class="trow"><code>typography.scale-3xl (44px)</code><span style="font-size:44px;font-weight:600">DT Forge Shop Floor</span></div></section>
+  <section><h2>Spacing Scale</h2><div class="srow"><div class="sbox"><div style="width:4px;height:4px;background:#A83E0E;border-radius:3px"></div><code>spacing.1</code><span>4px</span></div><div class="sbox"><div style="width:8px;height:8px;background:#A83E0E;border-radius:3px"></div><code>spacing.2</code><span>8px</span></div><div class="sbox"><div style="width:12px;height:12px;background:#A83E0E;border-radius:3px"></div><code>spacing.3</code><span>12px</span></div><div class="sbox"><div style="width:16px;height:16px;background:#A83E0E;border-radius:3px"></div><code>spacing.4</code><span>16px</span></div><div class="sbox"><div style="width:24px;height:24px;background:#A83E0E;border-radius:3px"></div><code>spacing.6</code><span>24px</span></div><div class="sbox"><div style="width:32px;height:32px;background:#A83E0E;border-radius:3px"></div><code>spacing.8</code><span>32px</span></div><div class="sbox"><div style="width:48px;height:48px;background:#A83E0E;border-radius:3px"></div><code>spacing.12</code><span>48px</span></div><div class="sbox"><div style="width:64px;height:64px;background:#A83E0E;border-radius:3px"></div><code>spacing.16</code><span>64px</span></div></div></section>
+  <section><h2>Border Radius</h2><div class="srow"><div class="sbox"><div style="width:64px;height:40px;border:2px solid #235566;background:#EAE0CE;border-radius:4px"></div><code>radius.small</code><span>4px</span></div><div class="sbox"><div style="width:64px;height:40px;border:2px solid #235566;background:#EAE0CE;border-radius:8px"></div><code>radius.medium</code><span>8px</span></div><div class="sbox"><div style="width:64px;height:40px;border:2px solid #235566;background:#EAE0CE;border-radius:14px"></div><code>radius.large</code><span>14px</span></div><div class="sbox"><div style="width:64px;height:40px;border:2px solid #235566;background:#EAE0CE;border-radius:9999px"></div><code>radius.full</code><span>9999px</span></div></div></section>
+  <section><details><summary style="cursor:pointer;font-weight:600">Raw tokens.json (copyable)</summary><pre>{
+  &quot;color&quot;: {
+    &quot;primary&quot;: { &quot;value&quot;: &quot;#A83E0E&quot;, &quot;type&quot;: &quot;color&quot;, &quot;description&quot;: &quot;Forge Ember — light primary CTA and accent&quot; },
+    &quot;primary-hover&quot;: { &quot;value&quot;: &quot;#8B320A&quot;, &quot;type&quot;: &quot;color&quot;, &quot;description&quot;: &quot;Forge Ember hover state&quot; },
+    &quot;primary-dark&quot;: { &quot;value&quot;: &quot;#FF9248&quot;, &quot;type&quot;: &quot;color&quot;, &quot;description&quot;: &quot;Forge Ember — dark theme accent&quot; },
+    &quot;primary-dark-hover&quot;: { &quot;value&quot;: &quot;#FFA86B&quot;, &quot;type&quot;: &quot;color&quot;, &quot;description&quot;: &quot;Forge Ember dark hover state&quot; },
+    &quot;secondary&quot;: { &quot;value&quot;: &quot;#235566&quot;, &quot;type&quot;: &quot;color&quot;, &quot;description&quot;: &quot;Extruder Slate — light secondary accent&quot; },
+    &quot;secondary-dark&quot;: { &quot;value&quot;: &quot;#73CBE3&quot;, &quot;type&quot;: &quot;color&quot;, &quot;description&quot;: &quot;Extruder Slate — dark secondary accent&quot; },
+    &quot;neutral&quot;: { &quot;value&quot;: &quot;#1E1915&quot;, &quot;type&quot;: &quot;color&quot;, &quot;description&quot;: &quot;Carbon Ink — light primary text&quot; },
+    &quot;neutral-soft&quot;: { &quot;value&quot;: &quot;#574B3E&quot;, &quot;type&quot;: &quot;color&quot;, &quot;description&quot;: &quot;Carbon Ink Soft — light muted text&quot; },
+    &quot;neutral-dark&quot;: { &quot;value&quot;: &quot;#F2EAE0&quot;, &quot;type&quot;: &quot;color&quot;, &quot;description&quot;: &quot;Parchment Ink — dark primary text&quot; },
+    &quot;neutral-dark-soft&quot;: { &quot;value&quot;: &quot;#C2B6A6&quot;, &quot;type&quot;: &quot;color&quot;, &quot;description&quot;: &quot;Parchment Ink Soft — dark muted text&quot; },
+    &quot;surface&quot;: { &quot;value&quot;: &quot;#F6F0E4&quot;, &quot;type&quot;: &quot;color&quot;, &quot;description&quot;: &quot;Drafting Parchment — light page ground&quot; },
+    &quot;surface-card&quot;: { &quot;value&quot;: &quot;#FFFDF9&quot;, &quot;type&quot;: &quot;color&quot;, &quot;description&quot;: &quot;Light elevated card surface&quot; },
+    &quot;surface-subtle&quot;: { &quot;value&quot;: &quot;#EAE0CE&quot;, &quot;type&quot;: &quot;color&quot;, &quot;description&quot;: &quot;Light recessed surface&quot; },
+    &quot;surface-dark&quot;: { &quot;value&quot;: &quot;#141210&quot;, &quot;type&quot;: &quot;color&quot;, &quot;description&quot;: &quot;Carbon Bed — dark page ground&quot; },
+    &quot;surface-dark-card&quot;: { &quot;value&quot;: &quot;#1E1A16&quot;, &quot;type&quot;: &quot;color&quot;, &quot;description&quot;: &quot;Dark elevated card surface&quot; },
+    &quot;surface-dark-subtle&quot;: { &quot;value&quot;: &quot;#28221D&quot;, &quot;type&quot;: &quot;color&quot;, &quot;description&quot;: &quot;Dark recessed surface&quot; },
+    &quot;border&quot;: { &quot;value&quot;: &quot;#C9B99B&quot;, &quot;type&quot;: &quot;color&quot;, &quot;description&quot;: &quot;Brass Rule — light divider&quot; },
+    &quot;border-dark&quot;: { &quot;value&quot;: &quot;#3D342A&quot;, &quot;type&quot;: &quot;color&quot;, &quot;description&quot;: &quot;Brass Rule — dark divider&quot; },
+    &quot;success&quot;: { &quot;value&quot;: &quot;#1C6638&quot;, &quot;type&quot;: &quot;color&quot;, &quot;description&quot;: &quot;Filament Green — light success&quot; },
+    &quot;success-dark&quot;: { &quot;value&quot;: &quot;#6BD694&quot;, &quot;type&quot;: &quot;color&quot;, &quot;description&quot;: &quot;Filament Green — dark success&quot; },
+    &quot;warning&quot;: { &quot;value&quot;: &quot;#824D00&quot;, &quot;type&quot;: &quot;color&quot;, &quot;description&quot;: &quot;Bed Amber — light warning&quot; },
+    &quot;warning-dark&quot;: { &quot;value&quot;: &quot;#F5BC52&quot;, &quot;type&quot;: &quot;color&quot;, &quot;description&quot;: &quot;Bed Amber — dark warning&quot; },
+    &quot;danger&quot;: { &quot;value&quot;: &quot;#A62019&quot;, &quot;type&quot;: &quot;color&quot;, &quot;description&quot;: &quot;Thermal Red — light error&quot; },
+    &quot;danger-dark&quot;: { &quot;value&quot;: &quot;#FF857D&quot;, &quot;type&quot;: &quot;color&quot;, &quot;description&quot;: &quot;Thermal Red — dark error&quot; }
+  },
+  &quot;typography&quot;: {
+    &quot;font-heading&quot;: { &quot;value&quot;: &quot;\&quot;Space Grotesk\&quot;, system-ui, -apple-system, \&quot;Segoe UI\&quot;, sans-serif&quot;, &quot;type&quot;: &quot;fontFamily&quot; },
+    &quot;font-body&quot;: { &quot;value&quot;: &quot;\&quot;Inter\&quot;, -apple-system, BlinkMacSystemFont, \&quot;Segoe UI\&quot;, sans-serif&quot;, &quot;type&quot;: &quot;fontFamily&quot; },
+    &quot;font-mono&quot;: { &quot;value&quot;: &quot;\&quot;JetBrains Mono\&quot;, ui-monospace, \&quot;SF Mono\&quot;, Menlo, monospace&quot;, &quot;type&quot;: &quot;fontFamily&quot; },
+    &quot;scale-xs&quot;: { &quot;value&quot;: &quot;12px&quot;, &quot;type&quot;: &quot;dimension&quot; },
+    &quot;scale-sm&quot;: { &quot;value&quot;: &quot;14px&quot;, &quot;type&quot;: &quot;dimension&quot; },
+    &quot;scale-base&quot;: { &quot;value&quot;: &quot;16px&quot;, &quot;type&quot;: &quot;dimension&quot; },
+    &quot;scale-lg&quot;: { &quot;value&quot;: &quot;20px&quot;, &quot;type&quot;: &quot;dimension&quot; },
+    &quot;scale-xl&quot;: { &quot;value&quot;: &quot;24px&quot;, &quot;type&quot;: &quot;dimension&quot; },
+    &quot;scale-2xl&quot;: { &quot;value&quot;: &quot;32px&quot;, &quot;type&quot;: &quot;dimension&quot; },
+    &quot;scale-3xl&quot;: { &quot;value&quot;: &quot;44px&quot;, &quot;type&quot;: &quot;dimension&quot; }
+  },
+  &quot;spacing&quot;: {
+    &quot;1&quot;: { &quot;value&quot;: &quot;4px&quot;, &quot;type&quot;: &quot;dimension&quot; },
+    &quot;2&quot;: { &quot;value&quot;: &quot;8px&quot;, &quot;type&quot;: &quot;dimension&quot; },
+    &quot;3&quot;: { &quot;value&quot;: &quot;12px&quot;, &quot;type&quot;: &quot;dimension&quot; },
+    &quot;4&quot;: { &quot;value&quot;: &quot;16px&quot;, &quot;type&quot;: &quot;dimension&quot; },
+    &quot;6&quot;: { &quot;value&quot;: &quot;24px&quot;, &quot;type&quot;: &quot;dimension&quot; },
+    &quot;8&quot;: { &quot;value&quot;: &quot;32px&quot;, &quot;type&quot;: &quot;dimension&quot; },
+    &quot;12&quot;: { &quot;value&quot;: &quot;48px&quot;, &quot;type&quot;: &quot;dimension&quot; },
+    &quot;16&quot;: { &quot;value&quot;: &quot;64px&quot;, &quot;type&quot;: &quot;dimension&quot; }
+  },
+  &quot;border-radius&quot;: {
+    &quot;small&quot;: { &quot;value&quot;: &quot;4px&quot;, &quot;type&quot;: &quot;dimension&quot; },
+    &quot;medium&quot;: { &quot;value&quot;: &quot;8px&quot;, &quot;type&quot;: &quot;dimension&quot; },
+    &quot;large&quot;: { &quot;value&quot;: &quot;14px&quot;, &quot;type&quot;: &quot;dimension&quot; },
+    &quot;full&quot;: { &quot;value&quot;: &quot;9999px&quot;, &quot;type&quot;: &quot;dimension&quot; }
+  },
+  &quot;motion&quot;: {
+    &quot;fast&quot;: { &quot;value&quot;: &quot;140ms&quot;, &quot;type&quot;: &quot;duration&quot; },
+    &quot;base&quot;: { &quot;value&quot;: &quot;240ms&quot;, &quot;type&quot;: &quot;duration&quot; },
+    &quot;slow&quot;: { &quot;value&quot;: &quot;420ms&quot;, &quot;type&quot;: &quot;duration&quot; },
+    &quot;easing-standard&quot;: { &quot;value&quot;: &quot;cubic-bezier(0.22, 1, 0.36, 1)&quot;, &quot;type&quot;: &quot;cubicBezier&quot; }
+  }
+}
+</pre></details></section>
+</main>
+</body>
+</html>

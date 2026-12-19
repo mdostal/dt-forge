@@ -1,44 +1,81 @@
-# dostal-3d-printing (DT Forge)
+<p align="center">
+  <img src="site/assets/logo.svg" alt="DT Forge logo" width="76" height="76">
+</p>
 
-Live showcase: https://mdostal.github.io/dt-forge/
+# DT Forge
 
-BYOK app shell (settings screen for your own key, Portunus + Heimdall wired
-under the hood): `cd app && npm start`, then open http://localhost:4173
+**AI-assisted 3D-printing shop-floor toolset for Bambu X1C makers — local BYOK workbench, licensing-safe model manifest, read-only LAN printer link, and cited slicer knowledge base.**
 
-[`knowledge-base/`](knowledge-base/) — adjacent tools/slicer-forks/algorithms
-worth tracking (e.g. WaveOverhangs), structured so they can be fetched and
-checked, not just remembered in chat.
-Operational workspace for the Bambu X1C — the actual print jobs: source models, sliced files, plate profiles, and the licensing log for anything we might sell prints of.
+**[Live Showcase](https://mdostal.github.io/dt-forge/)** · **[Tools Directory](https://tools.mdostal.com)** · **[License: MIT (code only)](LICENSE)**
 
-> This is the **shop-floor** repo. Model *creation / tooling* (AI-3D, CAD, photo-to-3D, drone-to-model) lives in a separate repo: [`../model-forge`](../model-forge).
+![DT Forge local workbench preview (fictional workshop data)](site/assets/workbench-preview.png)
+
+> This is the **shop-floor** repo. Model *creation and CAD/AI-3D tooling* lives in a sibling repo (`../model-forge`).
+
+## What ships today
+
+- **BYOK Local App Shell (`app/`)**: Zero-dependency Node HTTP workbench (`BYOK Setup`, `Manifest`, `Printer Link`, `Knowledge Base`). Stores API keys or subscription tokens safely via `portunus drop --stdin` and checks routing connectivity through `heimdall`. Supports `DT_FORGE_MOCK=1` for 100% fictional sandbox previews.
+- **Printer-Agent Link (`printer/`)**: Isolated Bambu X1C LAN-mode adapter — read-only status & 4-slot AMS filament telemetry over MQTT/TLS (`:8883`) plus safe sliced-file staging over implicit FTPS (`:990`). **Built and unit-tested (14 tests), hardware verification pending.** Remote `startPrint`, `stopPrint`, and `pausePrint` explicitly throw `NotSupportedError` so a human stays in the loop.
+- **Manifest & Reconciliation (`MODELS.md`, `print-log.md`, `scripts/reconcile_models.py`)**: Licensing-safe pipeline tracking (`⬜ to pull → ✅ in raws → 🎚️ sliced → 🖨️ printed`) with monotonic forward-only disk reconciliation (`7 pytest tests`).
+- **Knowledge Base (`knowledge-base/`)**: Structured YAML catalog (`entries.yaml`) of adjacent slicer forks and overhang-printing algorithms (seeded with **WaveOverhangs**) with verified upstream citations.
+
+## Install & Quickstart
+
+Requires **Node 20+** (app shell and printer adapter) and **Python 3.11+** (manifest reconciliation).
+
+```bash
+git clone https://github.com/mdostal/dt-forge.git
+cd dt-forge
+
+# 1. Start the local BYOK workbench in safe mock/demo mode (no real printer or vault touched)
+cd app
+DT_FORGE_MOCK=1 npm start
+# Open http://localhost:4173
+
+# 2. Check MODELS.md status against local raws/, sliced/, and print-log.md
+cd ..
+python3 scripts/reconcile_models.py          # dry run
+python3 scripts/reconcile_models.py --apply  # promote statuses forward only
+
+# 3. Run all test suites
+(cd app && npm test)
+(cd printer && npm test)
+pytest -v
+```
+
+For real printer LAN credentials (when verifying against a Bambu X1C on your LAN), store `dt-forge-printer-host`, `dt-forge-printer-serial`, and `dt-forge-printer-access-code` in Portunus (`portunus drop <name> <name> --project dt-forge --backend local --stdin`) — never in repo files.
 
 ## Layout
 
-```
-raws/            # downloaded model files (STL / .3mf) — NOT committed (see licensing note)
-  kids-toys/       Clarabel's first prints
-  printer-tools/   poop chute, scrapers, printer QoL
-  functional/      brackets, organizers, replacement parts
-sliced/          # Bambu Studio output (.gcode.3mf) — NOT committed, copy these to the SD/printer
+```text
+app/             # zero-dependency local BYOK & shop-floor web shell
+printer/         # Bambu X1C LAN-mode adapter (MQTT :8883 read-only + FTPS :990 stage)
+site/            # GitHub Pages showcase (published from main -> site/)
+scripts/         # reconcile_models.py — forward-only manifest reconciler
+knowledge-base/  # entries.yaml — cited catalog of slicer forks & algorithms
+raws/            # downloaded model files (STL / .3mf) — git-ignored
+sliced/          # Bambu Studio output (.gcode.3mf) — git-ignored
 plate-profiles/  # exported slicer profiles per plate/material
-MODELS.md        # the manifest: every model, its source, creator, license, intended use
-print-log.md     # what got printed, settings, and how it came out
+MODELS.md        # manifest of record: source, creator, license, status
+print-log.md     # print run history, plate notes, and results
 ```
 
-## ⚠️ Why `raws/` and `sliced/` are git-ignored
+## Why `raws/` and `sliced/` are git-ignored
 
-Most MakerWorld / Printables / Thingiverse models are **personal-print-only** (MakerWorld's default license). Committing those `.stl`/`.3mf` files into a git repo — especially one that could ever go public — is **redistribution**, which the license forbids.
+Most MakerWorld, Printables, and Thingiverse models are **personal-print-only**. Committing `.stl` or `.3mf` binaries into a public git repo is redistribution, which those licenses forbid.
 
-So we track the **structure and the manifest**, not the model binaries. Drop the downloaded files into `raws/` locally; they stay on your disk, off git. Models we *own* (generated in `model-forge` or bought with a commercial license) are the exception — those can be committed, in their own `owned/` folder, once we have them.
+DT Forge tracks the **structure and the manifest**, not personal-license binaries. Downloaded models stay local in `raws/` and `sliced/`, while self-modeled (CC BY-NC-SA 4.0) or commercially cleared parts belong in `owned/`.
 
-## The flow
+## The shop-floor flow
 
-1. Pull a model → drop it in the right `raws/` subfolder.
-2. Log it in `MODELS.md` (source, creator, license, use).
-3. Slice in Bambu Studio (textured PEI plate, AMS colors) → save `.gcode.3mf` to `sliced/`.
-4. Send over WiFi **or** copy to the SD card (`/Volumes/BAMBU`).
-5. Print → jot the result in `print-log.md`.
-6. (Optional) Run `python3 scripts/reconcile_models.py` to check `MODELS.md`'s
-   status column against what's actually in `raws/`, `sliced/`, and
-   `print-log.md`. Add `--apply` to write the corrections. It only ever moves
-   a status forward (⬜→✅→🎚️→🖨️), never back.
+1. Pull a model and drop it into the right `raws/` subfolder.
+2. Log it in `MODELS.md` (source, creator, license, status).
+3. Slice in Bambu Studio (textured PEI plate, AMS colors) and save `.gcode.3mf` to `sliced/`.
+4. Stage over LAN (or copy to the SD card) and tap **Start** physically on the X1C after checking the plate.
+5. Record settings and results in `print-log.md`, then run `python3 scripts/reconcile_models.py --apply`.
+
+## License
+
+- **Code and docs** (`app/`, `printer/`, `scripts/`, `tests/`, `knowledge-base/`, `site/`): [MIT](LICENSE), `Copyright (c) 2026 Mathew Dostal`.
+- **Third-party models** in `raws/` and `sliced/` keep their original license, creator and source. They are not covered by the MIT license and are never relicensed here. See [`raws/LICENSE.md`](raws/LICENSE.md), [`sliced/LICENSE.md`](sliced/LICENSE.md) and `MODELS.md`.
+- **Models we designed** are not MIT. They are CC BY-NC-SA 4.0, with commercial use by agreement. They are made in `mdostal/model-forge`, and any copy under `owned/` carries its own `LICENSE.md`.

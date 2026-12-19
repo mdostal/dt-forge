@@ -3,92 +3,127 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>DT Forge — Settings</title>
-  <style>
-    :root { --ground:#f3ead9; --ink:#2a2118; --ink-soft:#55493a; --ember:#c8531a; --rule:#cbb98f; --ok:#3a7d44; --err:#b3261e; }
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) { --ground:#17140f; --ink:#f0e6d3; --ink-soft:#c4b8a2; --ember:#ff8a3d; --rule:#453b2b; --ok:#5fb56a; --err:#ff6b60; }
-    }
-    * { box-sizing: border-box; }
-    body { margin:0; background:var(--ground); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; padding:2.5rem 1.5rem; }
-    main { max-width: 30rem; margin: 0 auto; }
-    h1 { font-size: 1.6rem; margin: 0 0 0.25rem; }
-    .sub { color: var(--ink-soft); font-size: 0.9rem; margin-bottom: 2rem; }
-    label { display:block; font-size: 0.85rem; color: var(--ink-soft); margin-bottom: 0.4rem; }
-    input[type="password"] { width:100%; padding:0.65rem 0.75rem; border:1px solid var(--rule); border-radius:4px; background:transparent; color:var(--ink); font-size:0.95rem; }
-    button { margin-top:0.9rem; padding:0.6rem 1.1rem; border:none; border-radius:4px; background:var(--ember); color:#fff6ee; font-weight:600; cursor:pointer; font-size:0.9rem; }
-    button:disabled { opacity:0.5; cursor:not-allowed; }
-    button.secondary { background:transparent; border:1px solid var(--rule); color:var(--ink); margin-left:0.5rem; }
-    .status { margin-top:1.5rem; padding:0.9rem 1rem; border-radius:4px; border:1px solid var(--rule); font-size:0.85rem; white-space:pre-wrap; }
-    .status.ok { border-color: var(--ok); color: var(--ok); }
-    .status.err { border-color: var(--err); color: var(--err); }
-    .pill { display:inline-block; font-size:0.7rem; text-transform:uppercase; letter-spacing:0.06em; padding:0.15rem 0.5rem; border-radius:2px; background:color-mix(in srgb, var(--ember) 16%, transparent); color:var(--ember); margin-bottom:1rem; }
-  </style>
+  <title>DT Forge — BYOK Setup</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/assets/tokens.css">
+  <link rel="stylesheet" href="/assets/app.css">
 </head>
 <body>
-  <main>
-    <div class="pill" id="config-pill">checking…</div>
-    <h1>BYOK setup</h1>
-    <p class="sub">Bring your own key or subscription. Stored via Portunus, routed through Heimdall — nothing else in this shell touches the key.</p>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="/">
+        <img src="/assets/logo.svg" alt="" width="30" height="30">
+        <span>DT Forge</span>
+        <span class="brand-sub">Shop Floor</span>
+      </a>
+      <nav class="nav" aria-label="Primary">
+        <a href="/" aria-current="page">BYOK Setup</a>
+        <a href="/models">Manifest</a>
+        <a href="/printer">Printer Link</a>
+        <a href="/knowledge">Knowledge Base</a>
+      </nav>
+      <div class="header-actions">
+        <a href="https://mdostal.github.io/dt-forge/" target="_blank" rel="noopener noreferrer" style="font-size:var(--text-sm); font-weight:500; text-decoration:none; color:var(--ink);">Docs</a>
+        <a href="https://github.com/mdostal/dt-forge" target="_blank" rel="noopener noreferrer" style="font-size:var(--text-sm); font-weight:500; text-decoration:none; color:var(--ink);">GitHub</a>
+        <button id="theme-toggle" class="theme-btn" type="button" aria-pressed="false">Dark mode</button>
+      </div>
+    </div>
+  </header>
 
-    <label for="key">API key / subscription token</label>
-    <input type="password" id="key" placeholder="sk-..." autocomplete="off">
-    <div>
-      <button id="save">Save key</button>
-      <button id="test" class="secondary">Run test call</button>
+  <main id="main">
+    <div class="page-head">
+      <div>
+        <div class="eyebrow">Local App Shell · Portunus + Heimdall</div>
+        <h1>BYOK setup</h1>
+        <p class="lead">DT Forge is your local companion for managing Bambu X1C 3D printers and personal STLs. Connect your API key securely to start analyzing models and tracking prints without leaking data.</p>
+        <div class="quickstart" style="margin: 16px 0; padding: 16px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-md);">
+          <h3 style="margin-top:0; font-size:var(--text-sm);">Quickstart</h3>
+          <ol style="margin-bottom:0; padding-left:20px; font-size:var(--text-sm);">
+            <li><strong>Save your key</strong> below (it stays on your machine).</li>
+            <li><strong>Stage sliced files</strong> in the Printer Link.</li>
+            <li><strong>Start the print</strong> manually on the physical X1C.</li>
+          </ol>
+        </div>
+      </div>
+      <span class="badge info" id="config-pill" role="status" aria-live="polite">Checking status…</span>
     </div>
 
-    <div id="result"></div>
+    <div class="grid-2">
+      <section class="card" aria-labelledby="key-heading">
+        <h2 id="key-heading">Store or replace your key</h2>
+        <p class="hint" id="key-meta" style="margin-bottom:14px">Checking Portunus metadata for project <code>dt-forge</code>…</p>
+        <form id="byok-form" novalidate>
+          <div class="field">
+            <label for="key">API key or subscription token</label>
+            <div class="input-row">
+              <input type="password" id="key" name="key" placeholder="sk-... or provider token" autocomplete="off" spellcheck="false">
+              <button type="button" id="toggle-key-vis" class="btn btn-secondary" aria-pressed="false" aria-controls="key">Show</button>
+            </div>
+            <p class="hint">Stored locally in your secure vault (Portunus). Never saved to git or visible to other apps.</p>
+          </div>
+          <div class="btn-row">
+            <button id="save" type="submit" class="btn btn-primary">Save key</button>
+            <button id="test" type="button" class="btn btn-secondary">Run test call</button>
+          </div>
+        </form>
+        <div id="result" class="status-box" role="status" aria-live="polite" hidden></div>
+        <div id="lanes-wrap" style="margin-top:16px" hidden></div>
+      </section>
+
+      <section class="card" aria-labelledby="arch-heading">
+        <h2 id="arch-heading">How secrets &amp; routing stay isolated</h2>
+        <p class="lead" style="font-size:var(--text-sm);margin-bottom:14px">DT Forge separates credential storage, model routing, and physical printer control into three explicit boundaries:</p>
+        <div style="display:grid;gap:12px">
+          <div style="padding:12px;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--bg)">
+            <h3>1. Portunus vault (local stdin)</h3>
+            <p class="hint">Status checks read metadata only (<code>portunus list --json</code>). Secret values never return to the browser.</p>
+          </div>
+          <div style="padding:12px;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--bg)">
+            <h3>2. Heimdall routing check</h3>
+            <p class="hint"><code>Run test call</code> queries Heimdall's live lane roster to verify local routing before launching studio sessions.</p>
+          </div>
+          <div style="padding:12px;border:1px solid var(--border);border-radius:var(--radius-md);background:var(--bg)">
+            <h3>3. Human-in-the-loop printer link</h3>
+            <p class="hint">Bambu X1C LAN tools read status/AMS and stage files only. Start, pause, and stop remain physically on the printer.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <section aria-labelledby="areas-heading">
+      <h2 id="areas-heading">Shop-floor workbench</h2>
+      <div class="grid-3">
+        <a class="card link-card" href="/models">
+          <div class="eyebrow">MODELS.md + print-log.md</div>
+          <h3>Shop-Floor Manifest</h3>
+          <p>Track licensing boundaries (git-ignored personal models vs. owned STLs), print history, and monotonic disk reconciliation.</p>
+          <span class="link-cta">Open manifest →</span>
+        </a>
+        <a class="card link-card" href="/printer">
+          <div class="eyebrow">Bambu X1C · LAN Mode</div>
+          <h3>Printer Link (Mock Safe)</h3>
+          <p>Inspect simulated X1C print progress, 4-slot AMS filament levels, and stage sliced <code>.gcode.3mf</code> files for human start.</p>
+          <span class="link-cta">Open printer link →</span>
+        </a>
+        <a class="card link-card" href="/knowledge">
+          <div class="eyebrow">knowledge-base/entries.yaml</div>
+          <h3>Knowledge Base</h3>
+          <p>Review structured research on adjacent slicer forks and overhang algorithms like WaveOverhangs with verified citations.</p>
+          <span class="link-cta">Browse knowledge base →</span>
+        </a>
+      </div>
+    </section>
   </main>
 
-  <script>
-    const pill = document.getElementById('config-pill');
-    const result = document.getElementById('result');
-    const keyInput = document.getElementById('key');
-
-    function showResult(ok, text) {
-      result.className = 'status ' + (ok ? 'ok' : 'err');
-      result.textContent = text;
-    }
-
-    async function refreshStatus() {
-      const res = await fetch('/api/status');
-      const data = await res.json();
-      pill.textContent = data.configured ? 'key configured' : 'no key configured';
-    }
-
-    document.getElementById('save').addEventListener('click', async () => {
-      const value = keyInput.value;
-      if (!value) { showResult(false, 'Enter a key first.'); return; }
-      try {
-        const res = await fetch('/api/key', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ value }),
-        });
-        const data = await res.json();
-        if (!res.ok || !data.ok) throw new Error(data.error || 'save failed');
-        keyInput.value = '';
-        showResult(true, 'Key saved via Portunus.');
-        refreshStatus();
-      } catch (err) {
-        showResult(false, 'Save failed: ' + err.message);
-      }
-    });
-
-    document.getElementById('test').addEventListener('click', async () => {
-      try {
-        const res = await fetch('/api/test-call', { method: 'POST' });
-        const data = await res.json();
-        if (!res.ok || !data.ok) throw new Error(data.error || 'test call failed');
-        showResult(true, 'Heimdall reachable — ' + data.laneCount + ' lane(s):\n' +
-          data.lanes.map(l => `  ${l.lane_id}: ${l.status}`).join('\n'));
-      } catch (err) {
-        showResult(false, 'Test call failed: ' + err.message);
-      }
-    });
-
-    refreshStatus();
-  </script>
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>DT Forge · Local BYOK &amp; Bambu X1C shop-floor shell · Code: MIT License</span>
+      <span><a href="https://mdostal.github.io/dt-forge/" target="_blank" rel="noopener noreferrer">Showcase site</a> · <a href="https://github.com/mdostal/dt-forge" target="_blank" rel="noopener noreferrer">GitHub</a></span>
+    </div>
+  </footer>
+  <script src="/assets/app.js"></script>
 </body>
 </html>
