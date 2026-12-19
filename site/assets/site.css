@@ -1,5 +1,6 @@
 *, *::before, *::after { box-sizing: border-box; }
-html { font-size: 16px; scroll-behavior: smooth; }
+html { font-size: 16px; }
+@media (prefers-reduced-motion: no-preference) { html:not([data-motion="reduce"]) { scroll-behavior: smooth; } }
 body {
   margin: 0;
   min-height: 100vh;
@@ -367,6 +368,22 @@ code { font-family: var(--font-mono); font-size: 0.88em; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
+html[data-motion="reduce"] { scroll-behavior: auto; }
+html[data-motion="reduce"] *, html[data-motion="reduce"] *::before, html[data-motion="reduce"] *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+
+/* Scroll reveals (added by site.js, only to what starts below the first screen). */
+.rv-wait { opacity: 0; transform: translateY(14px); }
+.rv-wait.rv-in {
+  opacity: 1;
+  transform: none;
+  transition: opacity 520ms var(--ease-standard), transform 520ms var(--ease-standard);
+  transition-delay: calc(var(--rv-i, 0) * 70ms);
+}
+@media (prefers-reduced-motion: reduce) { .rv-wait { opacity: 1; transform: none; } }
+html[data-motion="reduce"] .rv-wait { opacity: 1; transform: none; }
+
+/* The kit's check beside "Copied". */
+.copy-btn .mk-check { width: 1.1em; height: 1.1em; margin-right: 2px; color: var(--ok); }
 
 @media (max-width: 768px) {
   .site-header .header-inner {
