@@ -7,7 +7,7 @@ Everything in `raws/` is a **third-party model**. It is not covered by the repo'
 - The model's own page is the authority on its license. If a page and this file disagree, follow the page and fix `MODELS.md`.
 - `MODELS.md` is the record of every model, with its status. This file copies the license and source columns. Update both together.
 - Where Creator says "MakerWorld", the designer's name is not recorded yet. Read it off the source page and add it to `MODELS.md` and here.
-- Models designed by the operator do not belong here. They live in `mdostal/model-forge` under CC BY-NC-SA 4.0.
+- Models designed by Mathew Dostal do not belong here. They live in `mdostal/model-forge` under CC BY-NC-SA 4.0.
 
 
 ## `raws/kids-toys/`
