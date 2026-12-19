@@ -6,7 +6,7 @@
 
 **AI-assisted 3D-printing shop-floor toolset for Bambu X1C makers — local BYOK workbench, licensing-safe model manifest, read-only LAN printer link, and cited slicer knowledge base.**
 
-**[Live Showcase](https://mdostal.github.io/dt-forge/)** · **[Tools Directory](https://tools.mdostal.com)** · **[License: MIT](LICENSE)**
+**[Live Showcase](https://mdostal.github.io/dt-forge/)** · **[Tools Directory](https://tools.mdostal.com)** · **[License: MIT (code only)](LICENSE)**
 
 ![DT Forge local workbench preview (fictional workshop data)](site/assets/workbench-preview.png)
 
@@ -64,7 +64,7 @@ print-log.md     # print run history, plate notes, and results
 
 Most MakerWorld, Printables, and Thingiverse models are **personal-print-only**. Committing `.stl` or `.3mf` binaries into a public git repo is redistribution, which those licenses forbid.
 
-DT Forge tracks the **structure and the manifest**, not personal-license binaries. Downloaded models stay local in `raws/` and `sliced/`, while self-modeled or commercially cleared parts belong in `owned/`.
+DT Forge tracks the **structure and the manifest**, not personal-license binaries. Downloaded models stay local in `raws/` and `sliced/`, while self-modeled (CC BY-NC-SA 4.0) or commercially cleared parts belong in `owned/`.
 
 ## The shop-floor flow
 
@@ -76,4 +76,6 @@ DT Forge tracks the **structure and the manifest**, not personal-license binarie
 
 ## License
 
-[MIT](LICENSE)
+- **Code and docs** (`app/`, `printer/`, `scripts/`, `tests/`, `knowledge-base/`, `site/`): [MIT](LICENSE), `Copyright (c) 2026 Mathew Dostal`.
+- **Third-party models** in `raws/` and `sliced/` keep their original license, creator and source. They are not covered by the MIT license and are never relicensed here. See [`raws/LICENSE.md`](raws/LICENSE.md), [`sliced/LICENSE.md`](sliced/LICENSE.md) and `MODELS.md`.
+- **Models we designed** are not MIT. They are CC BY-NC-SA 4.0, with commercial use by agreement. They are made in `mdostal/model-forge`, and any copy under `owned/` carries its own `LICENSE.md`.
